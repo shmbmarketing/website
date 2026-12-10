@@ -1,4 +1,4 @@
-# SHMB Digital Marketing — Website
+# SHMB Marketing — Website
 
 Static site for [shmbmarketing.ca](https://shmbmarketing.ca), deployed on Vercel.
 
