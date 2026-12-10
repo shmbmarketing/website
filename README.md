@@ -4,6 +4,8 @@ Static site for [shmbmarketing.ca](https://shmbmarketing.ca), deployed on Vercel
 
 ## Pages
 
+> **Coming soon mode:** `index.html` is currently a coming soon page, and `vercel.json` redirects every other page to `/`. The full home page is in git history (commit 2575f9b). To relaunch, restore `index.html` from that commit and restore the earlier `vercel.json` and `sitemap.xml`.
+
 | File | Page |
 |---|---|
 | `index.html` | Home |

@@ -3,480 +3,146 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SHMB Digital Marketing — Content System Strategist</title>
-<meta name="description" content="I help small business owners and service providers build sustainable marketing systems, combining strategy, AI tools, and workflows.">
-<link rel="canonical" href="https://shmbmarketing.ca/">
+<title>SHMB Digital Marketing — Coming Soon</title>
+<meta name="description" content="I help small business owners and service providers build sustainable marketing systems, combining strategy, AI tools, and workflows. New website coming soon.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #1C1917;
-    --bg-card: #2A2521;
+    --line: #3A332D;
     --rose: #C08A7D;
-    --rose-dim: #3D2C27;
     --text: #F3EEE7;
     --text-dim: #B3A99E;
     --text-faint: #7A7067;
-    --line: #3A332D;
   }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-
+  html, body { height: 100%; }
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: 'Inter', sans-serif;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  .wrap {
-    max-width: 980px;
-    margin: 0 auto;
-    padding: 0 28px;
-  }
-
-  h1, h2, h3, .display {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    color: var(--text);
-  }
-
-  .eyebrow {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 500;
-    font-size: 12.5px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--rose);
-    margin-bottom: 18px;
-    display: block;
-  }
-
-  a { color: var(--rose); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  a:focus-visible, button:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
-
-  /* ---------- REVEAL ON SCROLL (shared pattern, reused everywhere) ---------- */
-  .reveal {
-    opacity: 0;
-    transform: translateY(10px);
-    transition: opacity 0.5s ease, transform 0.5s ease;
-  }
-  .reveal.revealed { opacity: 1; transform: translateY(0); }
-
-  @media (prefers-reduced-motion: reduce) {
-    .reveal { transition: none; opacity: 1; transform: none; }
-  }
-
-  /* ---------- NAV ---------- */
-  nav {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    background: rgba(13,13,13,0.88);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
-  }
-  nav .wrap {
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100vh;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-top: 18px;
-    padding-bottom: 18px;
-  }
-  .nav-name {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 600;
-    font-size: 16px;
-    letter-spacing: 0.02em;
-    color: var(--text);
-  }
-  .nav-links { display: flex; gap: 28px; }
-  .nav-links a {
-    color: var(--text-dim);
-    font-size: 14px;
-    font-weight: 500;
-  }
-  .nav-links a:hover { color: var(--text); text-decoration: none; }
-  .nav-toggle {
-    display: none;
-    background: none;
-    border: none;
-    color: var(--text);
-    cursor: pointer;
-    padding: 4px;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    text-align: center;
+    padding: 48px 28px 96px;
+    position: relative;
+    overflow-x: hidden;
   }
-
-  @media (max-width: 640px) {
-    nav .wrap { flex-wrap: wrap; }
-    .nav-toggle { display: inline-flex; order: 2; }
-    .nav-links {
-      display: none;
-      width: 100%;
-      order: 3;
-      flex-direction: column;
-      gap: 4px;
-      margin-top: 14px;
-    }
-    .nav-links.open { display: flex; }
-    .nav-links a { font-size: 14px; padding: 10px 2px; border-top: 1px solid var(--line); }
+  body::before {
+    content: "";
+    position: fixed;
+    width: 70vmax; height: 70vmax;
+    top: 50%; left: 50%;
+    background: radial-gradient(circle, rgba(192,138,125,0.16) 0%, transparent 62%);
+    transform: translate(-50%, -50%);
+    animation: drift 16s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: 0;
   }
-
-  /* ---------- HERO ---------- */
-  header.hero {
-    padding: 108px 0 96px;
-    border-bottom: 1px solid var(--line);
+  @keyframes drift {
+    from { transform: translate(-58%, -54%) scale(1); }
+    to   { transform: translate(-42%, -46%) scale(1.12); }
   }
-  .hero-tag {
+  main { position: relative; z-index: 1; max-width: 640px; animation: rise 1s ease both; }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: none; }
+  }
+  .brand {
     font-family: 'Space Grotesk', sans-serif;
-    font-weight: 500;
+    font-weight: 700;
     font-size: 15px;
-    color: var(--rose);
-    max-width: 520px;
-    margin-bottom: 20px;
-    display: block;
-  }
-  .hero h1 {
-    font-size: clamp(38px, 6vw, 64px);
-    line-height: 1.06;
-    max-width: 780px;
-    margin-bottom: 26px;
-  }
-  .hero h1 span { color: var(--rose); }
-  .hero p.lede {
-    font-size: 18px;
-    color: var(--text-dim);
-    max-width: 560px;
-    margin-bottom: 40px;
-  }
-  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
-  .btn {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 500;
-    font-size: 14px;
-    padding: 13px 22px;
-    border-radius: 3px;
-    display: inline-block;
-    border: 1px solid var(--rose);
-  }
-  .btn-fill { background: var(--rose); color: #06120C; }
-  .btn-fill:hover { filter: brightness(0.88); text-decoration: none; }
-  .btn-outline { color: var(--rose); }
-  .btn-outline:hover { background: var(--rose-dim); text-decoration: none; }
-
-  /* ---------- SECTION shared ---------- */
-  section { padding: 92px 0; border-bottom: 1px solid var(--line); }
-  section h2 {
-    font-size: clamp(26px, 3.4vw, 36px);
-    max-width: 620px;
-    margin-bottom: 18px;
-  }
-  .section-lede {
-    color: var(--text-dim);
-    max-width: 600px;
-    font-size: 16px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text);
     margin-bottom: 56px;
   }
-
-  /* ---------- PERSON: check list ---------- */
-  .check-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    max-width: 640px;
-    margin: 8px 0 32px;
-  }
-  .check-list li {
-    display: flex;
-    gap: 12px;
-    color: var(--text-dim);
-    font-size: 15.5px;
-    line-height: 1.55;
-  }
-  .check-list li::before {
-    content: "—";
-    color: var(--rose);
-    flex-shrink: 0;
-  }
-  .section-close {
-    font-size: 16px;
-    color: var(--text);
-    max-width: 600px;
-  }
-
-  /* ---------- PROBLEM / PROMISE ---------- */
-  .pp-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 56px;
-  }
-  .pp-grid .section-lede { margin-bottom: 0; }
-  @media (max-width: 640px) {
-    .pp-grid {
-      display: flex;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
-      gap: 20px;
-      padding-bottom: 10px;
-      scrollbar-width: none;
-    }
-    .pp-grid::-webkit-scrollbar { display: none; }
-    .pp-grid > div { flex: 0 0 85%; scroll-snap-align: center; }
-    .pp-grid .reveal { opacity: 1; transform: none; }
-  }
-
-  /* ---------- OFFER SNAPSHOT ---------- */
-  .snapshot-card {
-    background: var(--bg-card);
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    padding: 32px 36px;
-    max-width: 620px;
-    margin-top: 8px;
-  }
-  .snapshot-card ul {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-bottom: 22px;
-  }
-  .snapshot-card li {
-    color: var(--text-dim);
-    font-size: 15px;
-  }
-  .snapshot-card li::before {
-    content: "•";
-    color: var(--rose);
-    margin-right: 10px;
-  }
-  .snapshot-price {
+  .brand span { color: var(--rose); }
+  .eyebrow {
     font-family: 'Space Grotesk', sans-serif;
-    color: var(--text);
-    font-size: 15px;
-    margin-bottom: 24px;
-  }
-  .snapshot-price .price-was {
-    color: var(--text-faint);
-    text-decoration: line-through;
-    margin-left: 8px;
-  }
-  .snapshot-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
-
-  /* ---------- PROOF ---------- */
-  .proof-pull {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 22px;
-    line-height: 1.45;
-    color: var(--text);
-    max-width: 640px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--rose);
     margin-bottom: 20px;
   }
-
-  /* ---------- FOOTER ---------- */
-  footer { padding: 70px 0 60px; }
-  .footer-top {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    margin-bottom: 8px;
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: clamp(44px, 10vw, 84px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
   }
-  .footer-headshot {
-    width: 88px;
-    height: 88px;
-    border-radius: 50%;
-    flex: 0 0 auto;
-    object-fit: cover;
-    border: 1px solid var(--line);
-  }
-  footer h2 { font-size: clamp(26px, 3.4vw, 34px); margin-bottom: 20px; }
-  .contact-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 22px;
+  h1 em { font-style: normal; color: var(--rose); }
+  p.lede {
     color: var(--text-dim);
+    font-size: 17px;
+    line-height: 1.7;
+    margin: 0 auto 40px;
+    max-width: 480px;
+  }
+  .btn {
+    display: inline-block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
     font-size: 15px;
-    margin-top: 8px;
+    color: var(--bg);
+    background: var(--rose);
+    padding: 14px 30px;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: transform .2s, background .2s;
   }
-  .contact-row a { color: var(--text); }
-  .social-icons { display: flex; gap: 16px; align-items: center; }
+  .btn:hover { background: #CF9A8C; transform: translateY(-1px); }
+  .social-icons { display: flex; gap: 16px; justify-content: center; margin-top: 40px; }
   .social-icons a {
-    color: var(--text-dim);
-    display: inline-flex;
-    width: 34px;
-    height: 34px;
-    align-items: center;
-    justify-content: center;
+    width: 40px; height: 40px;
+    display: inline-flex; align-items: center; justify-content: center;
     border: 1px solid var(--line);
     border-radius: 50%;
+    color: var(--text-dim);
+    transition: color .2s, border-color .2s;
   }
-  .social-icons a:hover { color: var(--rose); border-color: var(--rose); text-decoration: none; }
-  .foot-note { margin-top: 50px; color: var(--text-faint); font-size: 13px; }
+  .social-icons a:hover { color: var(--rose); border-color: var(--rose); }
+  footer {
+    position: absolute;
+    bottom: 28px; left: 0; right: 0;
+    font-size: 13px;
+    color: var(--text-faint);
+    z-index: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body::before, main { animation: none; }
+  }
 </style>
 </head>
 <body>
-
-<nav>
-  <div class="wrap">
-    <a class="nav-name" href="index.html">SHMB</a>
-    <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-    </button>
-    <div class="nav-links" id="nav-links">
-      <a href="index.html">Home</a>
-      <a href="audit.html">Quick Audit</a>
-      <a href="about.html">About</a>
-      <a href="#contact">Contact</a>
+  <main>
+    <div class="brand">SHMB <span>Digital Marketing</span></div>
+    <div class="eyebrow">Something new is on the way</div>
+    <h1>Coming <em>soon</em></h1>
+    <p class="lede">We're building a new home for SHMB. In the meantime, you can still reach out or follow along below.</p>
+    <a class="btn" href="https://app.hellobonsai.com/f/dc9a768eb4a9028" target="_blank" rel="noopener">Let's Connect</a>
+    <div class="social-icons">
+      <a href="https://www.facebook.com/sonya.berns.1" target="_blank" rel="noopener" aria-label="Facebook">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/shmbmarketing" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c2.72 0 3.06.01 4.12.06 1.06.05 1.79.22 2.43.47.66.26 1.22.6 1.77 1.15.5.5.9 1.11 1.15 1.77.25.64.42 1.37.47 2.43C21.99 8.94 22 9.28 22 12s-.01 3.06-.06 4.12c-.05 1.06-.22 1.79-.47 2.43a4.9 4.9 0 0 1-1.15 1.77 4.9 4.9 0 0 1-1.77 1.15c-.64.25-1.37.42-2.43.47C15.06 21.99 14.72 22 12 22s-3.06-.01-4.12-.06c-1.06-.05-1.79-.22-2.43-.47a4.9 4.9 0 0 1-1.77-1.15 4.9 4.9 0 0 1-1.15-1.77c-.25-.64-.42-1.37-.47-2.43C2.01 15.06 2 14.72 2 12s.01-3.06.06-4.12c.05-1.06.22-1.79.47-2.43.26-.66.6-1.22 1.15-1.77.5-.5 1.11-.9 1.77-1.15.64-.25 1.37-.42 2.43-.47C8.94 2.01 9.28 2 12 2Zm0 1.8c-2.67 0-2.99.01-4.04.06-.87.04-1.34.18-1.65.3-.42.16-.72.36-1.03.67-.31.31-.51.61-.67 1.03-.12.31-.26.78-.3 1.65C4.26 8.75 4.25 9.07 4.25 12s.01 3.25.06 4.3c.04.87.18 1.34.3 1.65.16.42.36.72.67 1.03.31.31.61.51 1.03.67.31.12.78.26 1.65.3 1.05.05 1.37.06 4.04.06s2.99-.01 4.04-.06c.87-.04 1.34-.18 1.65-.3.42-.16.72-.36 1.03-.67.31-.31.51-.61.67-1.03.12-.31.26-.78.3-1.65.05-1.05.06-1.37.06-4.3s-.01-3.25-.06-4.3c-.04-.87-.18-1.34-.3-1.65a2.77 2.77 0 0 0-.67-1.03 2.77 2.77 0 0 0-1.03-.67c-.31-.12-.78-.26-1.65-.3C14.99 3.81 14.67 3.8 12 3.8Zm0 3.05a5.15 5.15 0 1 1 0 10.3 5.15 5.15 0 0 1 0-10.3Zm0 1.8a3.35 3.35 0 1 0 0 6.7 3.35 3.35 0 0 0 0-6.7Zm5.34-1.99a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0Z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/sonya-berns/" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.58c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.68H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13ZM7.12 20.45H3.55V9h3.57v11.45Z"/></svg>
+      </a>
     </div>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="wrap">
-    <span class="hero-tag">I turn scattered marketing into a system that actually works.</span>
-    <h1>Your marketing isn't the problem. <span>The lack of a system is.</span></h1>
-    <p class="lede">You've been posting, testing tools, trying to keep up. The pieces are there. They're just not working together. That's not a content problem or a tool problem, it's a systems problem, and it's solvable in one review.</p>
-    <div class="hero-ctas">
-      <a class="btn btn-fill" href="https://app.hellobonsai.com/f/85e46c4db816251" target="_blank" rel="noopener">Book Your Quick Audit</a>
-    </div>
-  </div>
-</header>
-
-<section id="who">
-  <div class="wrap">
-    <span class="eyebrow">Sound Familiar?</span>
-    <h2 class="reveal">This is for you if...</h2>
-    <ul class="check-list reveal" style="margin-top: 24px;">
-      <li>You're running your own business, and marketing feels like ten disconnected jobs at once.</li>
-      <li>You've tried the tools, an AI subscription here, a scheduler there, and you're still not sure any of it's working together.</li>
-      <li>You know your work is good. Your marketing doesn't prove it yet.</li>
-      <li>You're not looking for more tips. You're looking for someone to tell you what's actually going on.</li>
-    </ul>
-    <p class="section-close reveal">If any of that sounds familiar, keep reading. This is exactly what the Quick Audit is built for.</p>
-  </div>
-</section>
-
-<section id="problem-promise">
-  <div class="wrap">
-    <div class="pp-grid">
-      <div id="problem">
-        <span class="eyebrow">The Problem</span>
-        <h2 class="reveal">What's actually happening.</h2>
-        <p class="section-lede reveal">Your presence is busy. It's not built as one system. A stranger sizing up your business online decides fast: who this is for, what they get, how to get it. If your profile, your content, and your offer aren't answering that together, the rest doesn't matter yet. That's the real problem: not that you haven't done enough, but that what's out there was never built to work as one connected system in the first place.</p>
-      </div>
-      <div id="promise">
-        <span class="eyebrow">The Promise</span>
-        <h2 class="reveal">What changes.</h2>
-        <p class="section-lede reveal">A clear, honest read on what's working, what's not, and what to tackle first. One review away. The Quick Audit tells you exactly where things stand. No automated report, no jargon, no guesswork. Just what's actually going on, and what to do about it.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="audit">
-  <div class="wrap">
-    <span class="eyebrow">The Offer</span>
-    <h2 class="reveal">The Quick Audit</h2>
-    <div class="snapshot-card reveal">
-      <ul>
-        <li>6P Scorecard</li>
-        <li>Bio teardown and rewrite</li>
-        <li>Top 3 priorities</li>
-        <li>Delivered as a PDF summary in 5–7 business days</li>
-        <li>Optional: 30-minute walkthrough call (+$50)</li>
-      </ul>
-      <p class="snapshot-price">$147</p>
-      <div class="snapshot-ctas">
-        <a class="btn btn-fill" href="audit.html#included">See What's Included</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="proof">
-  <div class="wrap">
-    <span class="eyebrow">Real Results</span>
-    <p class="section-lede reveal" style="margin-bottom: 20px;">Building a brand-new account from zero is slow, humbling work. Most accounts take months before anything moves. This is what the first 30 days looked like instead.</p>
-    <p class="proof-pull reveal">One client went from 93 to 131 followers, and got a comment from the global creator of the exact modality she teaches.</p>
-    <a href="about.html#work">Read the full case study →</a>
-  </div>
-</section>
-
-<footer id="contact">
-  <div class="wrap">
-    <div class="footer-top reveal">
-      <img class="footer-headshot" src="assets/headshot.jpg" alt="Sonya Berns">
-      <div>
-        <span class="eyebrow" style="margin-bottom:6px;">Get In Touch</span>
-        <h2 style="margin-bottom:0;">Let's figure something out.</h2>
-      </div>
-    </div>
-    <p class="reveal" style="color:var(--text-dim); font-size:15px; margin-top:24px; margin-bottom:28px;">Looking for more than a quick read? Ongoing systems and strategy work is available case-by-case.</p>
-    <a class="btn btn-fill" href="https://app.hellobonsai.com/f/dc9a768eb4a9028" target="_blank" rel="noopener" style="margin-bottom: 40px; display: inline-block;">Let's Connect</a>
-    <div class="contact-row">
-      <div class="social-icons">
-        <a href="https://www.facebook.com/sonya.berns.1" target="_blank" rel="noopener" aria-label="Facebook">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg>
-        </a>
-        <a href="https://www.instagram.com/shmbmarketing" target="_blank" rel="noopener" aria-label="Instagram">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c2.72 0 3.06.01 4.12.06 1.06.05 1.79.22 2.43.47.66.26 1.22.6 1.77 1.15.5.5.9 1.11 1.15 1.77.25.64.42 1.37.47 2.43C21.99 8.94 22 9.28 22 12s-.01 3.06-.06 4.12c-.05 1.06-.22 1.79-.47 2.43a4.9 4.9 0 0 1-1.15 1.77 4.9 4.9 0 0 1-1.77 1.15c-.64.25-1.37.42-2.43.47C15.06 21.99 14.72 22 12 22s-3.06-.01-4.12-.06c-1.06-.05-1.79-.22-2.43-.47a4.9 4.9 0 0 1-1.77-1.15 4.9 4.9 0 0 1-1.15-1.77c-.25-.64-.42-1.37-.47-2.43C2.01 15.06 2 14.72 2 12s.01-3.06.06-4.12c.05-1.06.22-1.79.47-2.43.26-.66.6-1.22 1.15-1.77.5-.5 1.11-.9 1.77-1.15.64-.25 1.37-.42 2.43-.47C8.94 2.01 9.28 2 12 2Zm0 1.8c-2.67 0-2.99.01-4.04.06-.87.04-1.34.18-1.65.3-.42.16-.72.36-1.03.67-.31.31-.51.61-.67 1.03-.12.31-.26.78-.3 1.65C4.26 8.75 4.25 9.07 4.25 12s.01 3.25.06 4.3c.04.87.18 1.34.3 1.65.16.42.36.72.67 1.03.31.31.61.51 1.03.67.31.12.78.26 1.65.3 1.05.05 1.37.06 4.04.06s2.99-.01 4.04-.06c.87-.04 1.34-.18 1.65-.3.42-.16.72-.36 1.03-.67.31-.31.51-.61.67-1.03.12-.31.26-.78.3-1.65.05-1.05.06-1.37.06-4.3s-.01-3.25-.06-4.3c-.04-.87-.18-1.34-.3-1.65a2.77 2.77 0 0 0-.67-1.03 2.77 2.77 0 0 0-1.03-.67c-.31-.12-.78-.26-1.65-.3C14.99 3.81 14.67 3.8 12 3.8Zm0 3.05a5.15 5.15 0 1 1 0 10.3 5.15 5.15 0 0 1 0-10.3Zm0 1.8a3.35 3.35 0 1 0 0 6.7 3.35 3.35 0 0 0 0-6.7Zm5.34-1.99a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0Z"/></svg>
-        </a>
-        <a href="https://www.linkedin.com/in/sonya-berns/" target="_blank" rel="noopener" aria-label="LinkedIn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.58c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.68H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13ZM7.12 20.45H3.55V9h3.57v11.45Z"/></svg>
-        </a>
-      </div>
-    </div>
-    <p class="foot-note">© 2026 SHMB</p>
-  </div>
-</footer>
-
-<script>
-  (function () {
-    var btn = document.getElementById('nav-toggle');
-    var links = document.getElementById('nav-links');
-    if (!btn || !links) return;
-    btn.addEventListener('click', function () {
-      var open = links.classList.toggle('open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    links.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', function () {
-        links.classList.remove('open');
-        btn.setAttribute('aria-expanded', 'false');
-      });
-    });
-  })();
-</script>
-<script>
-  (function () {
-    var nodes = document.querySelectorAll('.reveal');
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion) {
-      nodes.forEach(function (n) { n.classList.add('revealed'); });
-      return;
-    }
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('revealed');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.2 });
-    nodes.forEach(function (n) { observer.observe(n); });
-  })();
-</script>
-
+  </main>
+  <footer>&copy; <span id="year">2026</span> SHMB Digital Marketing</footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
